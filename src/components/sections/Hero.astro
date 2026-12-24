@@ -28,6 +28,9 @@ const released = availableDownloads.length > 0;
         ? <Button href={links.github} variant="secondary" track="click_github" external><GithubIcon />{t.github}</Button>
         : <Button href="#how-it-works" variant="secondary">{t.how}</Button>}
     </div>
+    {isOpenSource && (
+      <p class="mt-4 text-sm text-muted">{t.contributeLead} <a href="#contribute" class="font-semibold text-fg underline decoration-accent underline-offset-4 hover:text-accent">{t.contribute}</a></p>
+    )}
     <figure class="mt-12">
       <div class="window text-left">
         <div class="window-bar label" aria-hidden="true">

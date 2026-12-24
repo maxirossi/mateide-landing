@@ -1,7 +1,8 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, GitFork, MessageSquarePlus } from '@lucide/astro';
+import Button from '../ui/Button.astro';
 import { dictionaries, type Locale } from '../../i18n';
-import { isOpenSource, licenseName, links } from '../../config/links';
+import { isOpenSource, licenseName, links, runFromSource } from '../../config/links';
 interface Props { locale: Locale }
 const t = dictionaries[Astro.props.locale].source;
 const title = isOpenSource ? t.title : t.prelaunchTitle;
@@ -30,4 +31,31 @@ const items = [
       </ul>
     )}
   </div>
+  {isOpenSource && (
+    <div id="contribute" class="wrap mt-16">
+      <div class="rounded-xl border border-accent/40 bg-surface p-6 md:p-10">
+        <h3 class="text-2xl font-semibold tracking-tight">{t.contribute.title}</h3>
+        <p class="mt-3 max-w-2xl leading-relaxed text-muted">{t.contribute.intro}</p>
+        <div class="mt-8 grid gap-10 lg:grid-cols-2">
+          <ol class="space-y-6">
+            {t.contribute.steps.map((step, i) => (
+              <li class="flex gap-4">
+                <span class="label pt-1 text-accent">{`0${i + 1}`}</span>
+                <div><h4 class="font-semibold">{step.title}</h4><p class="mt-1 text-sm leading-relaxed text-muted">{step.text}</p></div>
+              </li>
+            ))}
+          </ol>
+          <figure class="min-w-0 self-start">
+            <figcaption class="label text-muted">{t.contribute.runTitle}</figcaption>
+            <pre class="mt-3 overflow-x-auto rounded-lg border border-line bg-bg p-4 font-mono text-[13px] leading-7" tabindex="0"><code>{runFromSource.join('\n')}</code></pre>
+            <p class="mt-3 text-sm text-muted">{t.contribute.requirements}</p>
+          </figure>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={links.fork} track="click_contribute" external><GitFork size={16} aria-hidden="true" />{t.contribute.fork}</Button>
+          <Button href={links.issues} variant="secondary" track="click_contribute" external><MessageSquarePlus size={16} aria-hidden="true" />{t.contribute.issue}</Button>
+        </div>
+      </div>
+    </div>
+  )}
 </section>

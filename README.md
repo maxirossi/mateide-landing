@@ -14,9 +14,9 @@ npm run build     # static output in dist/
 npm run preview
 ```
 
-## Current state: pre-launch
+## Current state
 
-No public repository, license or binaries are configured, so the site does not claim to be open source, shows no download or GitHub buttons and does not declare `SoftwareApplication` structured data.
+The public repository (https://github.com/maxirossi/mateide, MIT) is linked, so the site says "open source" and shows the contribution block. There are no releases or binaries yet: no download buttons and no `SoftwareApplication` structured data.
 
 ## Configuration (`src/config/`)
 
@@ -41,7 +41,7 @@ All copy is in `src/i18n/en.ts` and `es.ts`, typed by `types.ts`, so a missing k
 
 ## Screenshots
 
-`src/assets/screenshots/en/<id>.webp`; put a file with the same name in `es/` to override it for Spanish. Current captures are 2880×1756, from the real app running on a demo project with an isolated `HOME`. The app's interface is in Spanish, and the English caption says so (`hero.caption`).
+`src/assets/screenshots/en/<id>.webp`; put a file with the same name in `es/` to override it for Spanish. Current captures are 2880×1756, from the real app running on a demo project with an isolated `HOME`. They show the Spanish interface (the app also has English), and the English caption says so (`hero.caption`).
 
 Before adding a capture, check that it shows no customer data, private repositories, tokens, emails, internal addresses or personal data.
 
@@ -87,7 +87,6 @@ Redirecting `https://www.mateide.com` needs a third block with a certificate tha
 
 ## Pending
 
-- Public repository URL, license and documentation.
 - Release binaries.
 - Final vector logo.
-- Spanish/English captures once the app has an English interface.
+- English captures with the English interface for `en/`.

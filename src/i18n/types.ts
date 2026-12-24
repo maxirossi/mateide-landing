@@ -8,7 +8,7 @@ export interface Dictionary {
   nav: { features: string; how: string; screenshots: string; source: string; openSource: string };
   hero: {
     eyebrow: string; eyebrowOpenSource: string; title: [string, string, string]; subtitle: string;
-    download: string; explore: string; github: string; how: string; caption: string; imageAlt: string;
+    contribute: string; contributeLead: string; download: string; explore: string; github: string; how: string; caption: string; imageAlt: string;
   };
   features: { title: string; intro: string; items: Item[]; plannedLabel: string; planned: Item };
   how: { title: string; steps: Item[]; treeTitle: string; treeNotes: [string, string, string, string] };
@@ -19,6 +19,7 @@ export interface Dictionary {
   source: {
     title: [string, string]; text: string; prelaunchTitle: [string, string]; prelaunchText: string;
     repository: string; documentation: string; issues: string; releases: string; contributing: string; license: string;
+    contribute: { title: string; intro: string; steps: Item[]; fork: string; issue: string; runTitle: string; requirements: string };
   };
   download: { title: string; soonTitle: string; soonText: string; downloadFor: string; releases: string; repository: string };
   footer: { documentation: string; releases: string; report: string; builtBy: string };
