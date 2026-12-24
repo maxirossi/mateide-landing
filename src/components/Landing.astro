@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './layout/Header.astro';
+import Footer from './layout/Footer.astro';
+import Hero from './sections/Hero.astro';
+import Features from './sections/Features.astro';
+import HowItWorks from './sections/HowItWorks.astro';
+import ProductShowcase from './sections/ProductShowcase.astro';
+import OpenSource from './sections/OpenSource.astro';
+import Download from './sections/Download.astro';
+import { dictionaries, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<BaseLayout locale={locale}>
+  <a href="#main" class="sr-only rounded-md bg-accent px-3 py-2 text-bg focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50">{dictionaries[locale].a11y.skip}</a>
+  <Header locale={locale} />
+  <main id="main">
+    <Hero locale={locale} />
+    <Features locale={locale} />
+    <HowItWorks locale={locale} />
+    <ProductShowcase locale={locale} />
+    <OpenSource locale={locale} />
+    <Download locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>

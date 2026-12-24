@@ -1,0 +1,38 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { Expand } from '@lucide/astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Lightbox from '../ui/Lightbox.astro';
+import { dictionaries, type Locale } from '../../i18n';
+import { screenshot, screenshotIds } from '../../config/screenshots';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = dictionaries[locale].showcase;
+const shots = await Promise.all(screenshotIds.map(async (id) => {
+  const image = screenshot(id, locale);
+  const full = await getImage({ src: image, format: 'webp', quality: 92, width: image.width });
+  return { id, image, full: full.src, ...t.shots[id] };
+}));
+---
+<section id="screenshots" class="section">
+  <div class="wrap" data-showcase>
+    <SectionHeading title={t.title} intro={t.intro} />
+    <div role="tablist" aria-label={t.tabsLabel} class="mt-10 flex gap-1 overflow-x-auto border-b border-line">
+      {shots.map((s, i) => (
+        <button type="button" role="tab" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+          class="shrink-0 border-b-2 border-transparent px-4 py-3 text-sm text-muted transition-colors hover:text-fg aria-selected:border-accent aria-selected:text-fg">{s.tab}</button>
+      ))}
+    </div>
+    {shots.map((s, i) => (
+      <div role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} hidden={i !== 0} class="pt-8">
+        <h3 class="text-lg font-semibold">{s.title}</h3>
+        <p class="mt-1 text-sm text-muted">{s.text}</p>
+        <button type="button" class="window group relative mt-5 block w-full cursor-zoom-in" data-shot data-full={s.full} data-alt={s.alt} data-title={s.title} data-id={s.id} aria-label={`${t.enlarge}: ${s.title}`}>
+          <Image src={s.image} alt={s.alt} widths={[640, 960, 1280, 1920, 2400]} sizes="(min-width: 1200px) 1160px, 100vw" loading="lazy" />
+          <span class="absolute right-3 bottom-3 grid size-9 place-items-center rounded-lg border border-line bg-bg/90" aria-hidden="true"><Expand size={16} /></span>
+        </button>
+      </div>
+    ))}
+    <Lightbox locale={locale} />
+  </div>
+</section>

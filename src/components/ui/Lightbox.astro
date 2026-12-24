@@ -1,0 +1,18 @@
+---
+import { ChevronLeft, ChevronRight, Maximize, X } from '@lucide/astro';
+import { dictionaries, type Locale } from '../../i18n';
+interface Props { locale: Locale }
+const t = dictionaries[Astro.props.locale].showcase;
+---
+<dialog class="lightbox" data-lightbox aria-label={t.viewer}>
+  <div class="flex items-center gap-2 border-b border-line p-2">
+    <p class="mr-auto pl-2 text-sm font-semibold" data-lightbox-title aria-live="polite"></p>
+    <button type="button" class="icon-btn" data-prev aria-label={t.prev} title={t.prev}><ChevronLeft size={20} aria-hidden="true" /></button>
+    <button type="button" class="icon-btn" data-next aria-label={t.next} title={t.next}><ChevronRight size={20} aria-hidden="true" /></button>
+    <button type="button" class="icon-btn" data-fullscreen aria-label={t.fullscreen} title={t.fullscreen}><Maximize size={18} aria-hidden="true" /></button>
+    <button type="button" class="icon-btn" data-close aria-label={t.close} title={t.close}><X size={20} aria-hidden="true" /></button>
+  </div>
+  <div class="flex min-h-0 flex-1 items-center justify-center overflow-auto p-2" data-swipe>
+    <img data-lightbox-img alt="" class="max-h-full max-w-full object-contain" />
+  </div>
+</dialog>

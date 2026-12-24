@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { dictionaries, localePath, locales, type Locale } from '../i18n';
+import { isOpenSource, links } from '../config/links';
+import { availableDownloads, downloads, platformNames } from '../config/downloads';
+import { site } from '../config/site';
+interface Props { locale: Locale; noindex?: boolean; title?: string }
+const { locale, noindex = false } = Astro.props;
+const t = dictionaries[locale];
+const title = Astro.props.title ?? (isOpenSource ? t.meta.titleOpenSource : t.meta.title);
+const canonical = new URL(localePath[locale], site.domain).href;
+const og = new URL('/og.png', site.domain).href;
+// Declared only once there is something to install
+const schema = availableDownloads.length ? {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: site.name, url: canonical,
+  description: t.meta.description, applicationCategory: 'DeveloperApplication',
+  operatingSystem: availableDownloads.map((p) => platformNames[p]).join(', '),
+  softwareVersion: site.version, downloadUrl: availableDownloads.map((p) => downloads[p]),
+  ...(links.license && { license: links.license }),
+} : null;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#090D12" />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={canonical} />
+        {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(localePath[l], site.domain).href} />)}
+        <link rel="alternate" hreflang="x-default" href={new URL('/', site.domain).href} />
+      </Fragment>
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_AR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <slot />
+    {site.gaId && (
+      <div data-consent={site.gaId} hidden class="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-xl flex-wrap items-center gap-3 rounded-lg border border-line bg-surface p-4 text-sm">
+        <p class="flex-1">{t.consent.text}</p>
+        <button type="button" data-choice="no" class="icon-btn px-3">{t.consent.decline}</button>
+        <button type="button" data-choice="yes" class="icon-btn px-3">{t.consent.accept}</button>
+      </div>
+    )}
+    <script>import '../scripts/main';</script>
+  </body>
+</html>

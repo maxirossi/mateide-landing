@@ -1,0 +1,76 @@
+import type { Dictionary } from './types';
+
+export const en: Dictionary = {
+  meta: {
+    title: 'MateIDE — Agentic Development Environment',
+    titleOpenSource: 'MateIDE — Open Source Agentic Development Environment',
+    description: 'A desktop environment that brings Claude Code agents, project memory, diagrams and your repository together in one workspace.',
+    ogAlt: 'MateIDE: your specs, your agents, your code',
+  },
+  a11y: { skip: 'Skip to content', nav: 'Main', openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Language', home: 'MateIDE home' },
+  nav: { features: 'Features', how: 'How it works', screenshots: 'Screenshots', source: 'Source code', openSource: 'Open Source' },
+  hero: {
+    eyebrow: 'PRE-LAUNCH · AGENTIC DEVELOPMENT',
+    eyebrowOpenSource: 'OPEN SOURCE · AGENTIC DEVELOPMENT',
+    title: ['Your specs.', 'Your agents.', 'Your code.'],
+    subtitle: 'Run your Claude Code agents, follow what they do and keep your project context in one desktop workspace.',
+    download: 'Download MateIDE', explore: 'Explore MateIDE', github: 'View on GitHub', how: 'How it works',
+    caption: 'Real capture on a demo project. The interface is currently in Spanish.',
+    imageAlt: 'MateIDE with a repository file tree and a TypeScript file open',
+  },
+  features: {
+    title: 'Everything your development workflow needs.',
+    intro: 'MateIDE works with the Claude Code CLI you already have. It does not call any model API of its own.',
+    items: [
+      { title: 'Agent orchestration', text: 'An orchestrator and backend, frontend and testing agents you can install in a repo and invoke from the terminal.' },
+      { title: 'Live tasks and flows', text: 'See sessions and subagents as they run, and inspect each delegation as a graph or timeline.' },
+      { title: 'Project memory', text: 'Browse and search the memory Claude Code keeps for the project, without modifying it.' },
+      { title: 'Code diagrams', text: 'Module and architecture maps built from your files, with the evidence behind every arrow.' },
+      { title: 'Database map', text: 'An entity diagram reconstructed from SQL migrations. No database connection needed.' },
+      { title: 'Git, GitHub and terminal', text: 'Branches, worktrees, pull requests and real shells next to your files.' },
+    ],
+    plannedLabel: 'Planned',
+    planned: { title: 'Spec-driven development', text: 'Writing specifications and breaking them into tracked tasks inside MateIDE is not available yet.' },
+  },
+  how: {
+    title: 'From request to reviewed change.',
+    steps: [
+      { title: 'Open', text: 'Point MateIDE at a repository and install the agents it needs.' },
+      { title: 'Delegate', text: 'Ask the orchestrator. It splits the request and delegates to specialised agents.' },
+      { title: 'Follow', text: 'Watch live tasks and answer the questions that are waiting for you.' },
+      { title: 'Review', text: 'Check the diff, the branch and the pull request before merging.' },
+    ],
+    treeTitle: 'Agents live in your repository',
+    treeNotes: ['splits and delegates', 'server side', 'user interface', 'writes and runs tests'],
+  },
+  showcase: {
+    title: 'Inside MateIDE.',
+    intro: 'Real captures taken on a demo project.',
+    tabsLabel: 'Screenshots', enlarge: 'Enlarge image', close: 'Close', prev: 'Previous screenshot', next: 'Next screenshot',
+    fullscreen: 'Toggle fullscreen', viewer: 'Screenshot viewer',
+    shots: {
+      workspace: { tab: 'Workspace', title: 'Files and code', text: 'The repository tree, preview tabs and quick file search.', alt: 'File tree and source file open in MateIDE' },
+      agents: { tab: 'AI Agents', title: 'Agents per repository', text: 'See which agents are installed and launch one in a terminal.', alt: 'List of the four MateIDE agents' },
+      flows: { tab: 'Flows', title: 'Delegations as a graph', text: 'Each turn, the agents it launched, and their tokens and duration.', alt: 'Graph of a session delegating to three agents' },
+      memory: { tab: 'Project Memory', title: 'What the project remembers', text: 'Decisions and feedback stored by Claude Code, searchable and read-only.', alt: 'Project memory entries with one open' },
+      diagrams: { tab: 'Diagrams', title: 'How the code connects', text: 'Imports and calls between modules, extracted statically.', alt: 'Diagram of the modules of a demo API' },
+      database: { tab: 'Database', title: 'Schema from migrations', text: 'Tables, keys and relations reconstructed from the repository.', alt: 'Entity relationship diagram of four tables' },
+    },
+  },
+  source: {
+    title: ['Built for developers.', 'Open to everyone.'],
+    text: 'Explore the source code, contribute new features, report issues and help shape the future of MateIDE.',
+    prelaunchTitle: ['Built by developers,', 'for developers.'],
+    prelaunchText: 'The source code is not public yet. The repository, documentation and license will be linked here once they are published.',
+    repository: 'GitHub repository', documentation: 'Documentation', issues: 'Issues', releases: 'Releases', contributing: 'Contributing', license: 'License',
+  },
+  download: {
+    title: 'Start building with MateIDE.',
+    soonTitle: 'Not released yet',
+    soonText: 'MateIDE is in development and there are no public binaries to download.',
+    downloadFor: 'Download for', releases: 'All releases', repository: 'View the repository',
+  },
+  footer: { documentation: 'Documentation', releases: 'Releases', report: 'Report an issue', builtBy: 'Built by' },
+  consent: { text: 'We use Google Analytics to measure visits. It only loads if you accept.', accept: 'Accept', decline: 'Decline' },
+  notFound: { title: 'Page not found', text: 'The address does not exist on this site.', back: 'Back to home' },
+};

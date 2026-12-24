@@ -1,0 +1,33 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { dictionaries, type Locale } from '../../i18n';
+import { isOpenSource, licenseName, links } from '../../config/links';
+interface Props { locale: Locale }
+const t = dictionaries[Astro.props.locale].source;
+const title = isOpenSource ? t.title : t.prelaunchTitle;
+const items = [
+  { label: t.repository, url: links.github, track: 'click_github' },
+  { label: t.documentation, url: links.documentation, track: 'click_documentation' },
+  { label: t.issues, url: links.issues, track: undefined },
+  { label: t.releases, url: links.releases, track: 'click_release' },
+  { label: t.contributing, url: links.contributing, track: 'click_contribute' },
+  { label: licenseName ? `${t.license} · ${licenseName}` : t.license, url: links.license, track: undefined },
+].filter((i) => i.url);
+---
+<section id="open-source" class="section bg-bg2">
+  <div class="wrap grid gap-10 lg:grid-cols-2">
+    <div>
+      <h2 class="h2">{title[0]}<br /><span class="text-muted">{title[1]}</span></h2>
+      <p class="mt-5 max-w-lg leading-relaxed text-muted">{isOpenSource ? t.text : t.prelaunchText}</p>
+    </div>
+    {items.length > 0 && (
+      <ul class="self-center border-t border-line">
+        {items.map((i) => (
+          <li class="border-b border-line">
+            <a href={i.url} data-track={i.track} rel="noopener noreferrer" class="flex items-center justify-between py-4 transition-colors hover:text-accent">{i.label}<ArrowUpRight size={16} aria-hidden="true" /></a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

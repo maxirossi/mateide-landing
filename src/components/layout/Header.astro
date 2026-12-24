@@ -1,0 +1,39 @@
+---
+import { Menu } from '@lucide/astro';
+import Wordmark from '../ui/Wordmark.astro';
+import GithubIcon from '../ui/GithubIcon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { dictionaries, localePath, type Locale } from '../../i18n';
+import { isOpenSource, links } from '../../config/links';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = dictionaries[locale];
+const nav = [
+  ['features', t.nav.features], ['how-it-works', t.nav.how], ['screenshots', t.nav.screenshots],
+  ['open-source', isOpenSource ? t.nav.openSource : t.nav.source],
+];
+---
+<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-sm">
+  <div class="wrap flex h-16 items-center gap-4">
+    <a href={localePath[locale]} aria-label={t.a11y.home}><Wordmark /></a>
+    <nav aria-label={t.a11y.nav} class="ml-6 hidden gap-6 text-sm text-muted md:flex">
+      {nav.map(([id, label]) => <a href={`#${id}`} class="transition-colors hover:text-fg">{label}</a>)}
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <LanguageSwitcher locale={locale} />
+      {links.github && (
+        <a href={links.github} data-track="click_github" rel="noopener noreferrer" class="icon-btn gap-2 px-3 text-sm">
+          <GithubIcon /><span class="max-sm:sr-only">GitHub</span>
+        </a>
+      )}
+      <button type="button" class="icon-btn md:hidden" data-menu aria-expanded="false" aria-controls="mobile-menu" aria-label={t.a11y.openMenu} data-open={t.a11y.openMenu} data-close={t.a11y.closeMenu}>
+        <Menu size={20} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-menu" aria-label={t.a11y.nav} class="border-t border-line md:hidden" hidden>
+    <ul class="wrap py-2">
+      {nav.map(([id, label]) => <li><a href={`#${id}`} class="block py-3 text-muted hover:text-fg">{label}</a></li>)}
+    </ul>
+  </nav>
+</header>

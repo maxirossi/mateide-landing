@@ -1,0 +1,76 @@
+import type { Dictionary } from './types';
+
+export const es: Dictionary = {
+  meta: {
+    title: 'MateIDE — Entorno de desarrollo con agentes de IA',
+    titleOpenSource: 'MateIDE — Entorno de código abierto con agentes de IA',
+    description: 'Un entorno de escritorio que reúne agentes de Claude Code, la memoria del proyecto, diagramas y tu repositorio en un solo lugar.',
+    ogAlt: 'MateIDE: tus especificaciones, tus agentes, tu código',
+  },
+  a11y: { skip: 'Saltar al contenido', nav: 'Principal', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', language: 'Idioma', home: 'Inicio de MateIDE' },
+  nav: { features: 'Funciones', how: 'Cómo funciona', screenshots: 'Capturas', source: 'Código fuente', openSource: 'Código abierto' },
+  hero: {
+    eyebrow: 'PRÓXIMO LANZAMIENTO · DESARROLLO CON AGENTES',
+    eyebrowOpenSource: 'CÓDIGO ABIERTO · DESARROLLO CON AGENTES',
+    title: ['Tus especificaciones.', 'Tus agentes.', 'Tu código.'],
+    subtitle: 'Coordiná tus agentes de Claude Code, seguí lo que hacen y centralizá el contexto de tu proyecto en una sola aplicación de escritorio.',
+    download: 'Descargar MateIDE', explore: 'Explorar MateIDE', github: 'Ver en GitHub', how: 'Cómo funciona',
+    caption: 'Captura real sobre un proyecto de demostración.',
+    imageAlt: 'MateIDE con el árbol de archivos de un repositorio y un archivo TypeScript abierto',
+  },
+  features: {
+    title: 'Todo lo que tu flujo de desarrollo necesita.',
+    intro: 'MateIDE trabaja con la CLI de Claude Code que ya tenés. No llama a ninguna API de modelos por su cuenta.',
+    items: [
+      { title: 'Orquestación de agentes', text: 'Un orquestador y agentes de backend, frontend y tests que instalás en el repo e invocás desde la terminal.' },
+      { title: 'Live Tasks y flujos', text: 'Seguí sesiones y subagentes mientras corren, y revisá cada delegación como grafo o timeline.' },
+      { title: 'Memoria del proyecto', text: 'Explorá y buscá la memoria que Claude Code guarda para el proyecto, sin modificarla.' },
+      { title: 'Diagramas de código', text: 'Mapas de módulos y arquitectura generados desde tus archivos, con la evidencia de cada flecha.' },
+      { title: 'Mapa de base de datos', text: 'Diagrama entidad-relación reconstruido desde las migraciones SQL, sin conectarse a ninguna base.' },
+      { title: 'Git, GitHub y terminal', text: 'Ramas, worktrees, pull requests y shells reales junto a tus archivos.' },
+    ],
+    plannedLabel: 'Planificado',
+    planned: { title: 'Desarrollo basado en especificaciones', text: 'Escribir especificaciones y dividirlas en tareas con seguimiento dentro de MateIDE todavía no está disponible.' },
+  },
+  how: {
+    title: 'Del pedido al cambio revisado.',
+    steps: [
+      { title: 'Abrí', text: 'Apuntá MateIDE a un repositorio e instalá los agentes que necesites.' },
+      { title: 'Delegá', text: 'Pedíselo al orquestador: divide el pedido y delega en agentes especializados.' },
+      { title: 'Seguí', text: 'Mirá las tareas en vivo y respondé las preguntas que te esperan.' },
+      { title: 'Revisá', text: 'Controlá el diff, la rama y el pull request antes de mergear.' },
+    ],
+    treeTitle: 'Los agentes viven en tu repositorio',
+    treeNotes: ['divide y delega', 'lado servidor', 'interfaz de usuario', 'escribe y corre tests'],
+  },
+  showcase: {
+    title: 'MateIDE por dentro.',
+    intro: 'Capturas reales sobre un proyecto de demostración.',
+    tabsLabel: 'Capturas', enlarge: 'Ampliar imagen', close: 'Cerrar', prev: 'Captura anterior', next: 'Captura siguiente',
+    fullscreen: 'Alternar pantalla completa', viewer: 'Visor de capturas',
+    shots: {
+      workspace: { tab: 'Workspace', title: 'Archivos y código', text: 'Árbol del repositorio, pestañas de vista previa y búsqueda rápida.', alt: 'Árbol de archivos y código fuente abierto en MateIDE' },
+      agents: { tab: 'Agentes de IA', title: 'Agentes por repositorio', text: 'Mirá cuáles están instalados y lanzá uno en una terminal.', alt: 'Lista de los cuatro agentes de MateIDE' },
+      flows: { tab: 'Flujos', title: 'Delegaciones como grafo', text: 'Cada turno, los agentes que lanzó y sus tokens y duración.', alt: 'Grafo de una sesión que delega en tres agentes' },
+      memory: { tab: 'Memoria', title: 'Lo que el proyecto recuerda', text: 'Decisiones y correcciones guardadas por Claude Code, con búsqueda y solo lectura.', alt: 'Entradas de la memoria del proyecto con una abierta' },
+      diagrams: { tab: 'Diagramas', title: 'Cómo se conecta el código', text: 'Imports y llamadas entre módulos, extraídos de forma estática.', alt: 'Diagrama de los módulos de una API de demostración' },
+      database: { tab: 'Base de datos', title: 'Esquema desde las migraciones', text: 'Tablas, claves y relaciones reconstruidas desde el repositorio.', alt: 'Diagrama entidad-relación de cuatro tablas' },
+    },
+  },
+  source: {
+    title: ['Hecho para desarrolladores.', 'Abierto a todos.'],
+    text: 'Explorá el código fuente, sumá funciones, reportá problemas y ayudá a definir el futuro de MateIDE.',
+    prelaunchTitle: ['Hecho por desarrolladores,', 'para desarrolladores.'],
+    prelaunchText: 'El código fuente todavía no es público. El repositorio, la documentación y la licencia se van a enlazar acá cuando se publiquen.',
+    repository: 'Repositorio en GitHub', documentation: 'Documentación', issues: 'Issues', releases: 'Releases', contributing: 'Cómo contribuir', license: 'Licencia',
+  },
+  download: {
+    title: 'Empezá a construir con MateIDE.',
+    soonTitle: 'Todavía sin lanzamiento',
+    soonText: 'MateIDE está en desarrollo y no hay binarios públicos para descargar.',
+    downloadFor: 'Descargar para', releases: 'Todas las versiones', repository: 'Ver el repositorio',
+  },
+  footer: { documentation: 'Documentación', releases: 'Releases', report: 'Reportar un problema', builtBy: 'Creado por' },
+  consent: { text: 'Usamos Google Analytics para medir visitas. Solo se carga si aceptás.', accept: 'Aceptar', decline: 'Rechazar' },
+  notFound: { title: 'Página no encontrada', text: 'La dirección no existe en este sitio.', back: 'Volver al inicio' },
+};

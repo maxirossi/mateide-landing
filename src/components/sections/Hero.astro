@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, Download as DownloadIcon } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import GithubIcon from '../ui/GithubIcon.astro';
+import { dictionaries, type Locale } from '../../i18n';
+import { isOpenSource, links } from '../../config/links';
+import { availableDownloads } from '../../config/downloads';
+import { screenshot } from '../../config/screenshots';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = dictionaries[locale].hero;
+const released = availableDownloads.length > 0;
+---
+<section class="pt-12 pb-20 md:pt-16">
+  <div class="wrap text-center">
+    <p class="label inline-block rounded-full border border-line px-3 py-1.5 text-muted">{isOpenSource ? t.eyebrowOpenSource : t.eyebrow}</p>
+    <h1 class="mt-6 text-[clamp(2.1rem,5.6vw,4rem)] font-bold leading-[1.08] tracking-[-0.035em]">
+      <span class="md:inline-block">{t.title[0]}</span> <span class="md:inline-block">{t.title[1]}</span>
+      <span class="block text-accent">{t.title[2]}</span>
+    </h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">{t.subtitle}</p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      {released
+        ? <Button href="#download" track="click_download"><DownloadIcon size={16} aria-hidden="true" />{t.download}</Button>
+        : <Button href="#screenshots">{t.explore}<ArrowRight size={16} aria-hidden="true" /></Button>}
+      {links.github
+        ? <Button href={links.github} variant="secondary" track="click_github" external><GithubIcon />{t.github}</Button>
+        : <Button href="#how-it-works" variant="secondary">{t.how}</Button>}
+    </div>
+    <figure class="mt-12">
+      <div class="window text-left">
+        <div class="window-bar label" aria-hidden="true">
+          <span class="size-2 rounded-full bg-line"></span><span class="size-2 rounded-full bg-line"></span><span class="size-2 rounded-full bg-line"></span>
+          <span class="ml-2">MateIDE</span>
+        </div>
+        <Image src={screenshot('workspace', locale)} alt={t.imageAlt} widths={[640, 960, 1280, 1920, 2400]} sizes="(min-width: 1200px) 1160px, 100vw" loading="eager" fetchpriority="high" />
+      </div>
+      <figcaption class="mt-4 text-sm text-muted">{t.caption}</figcaption>
+    </figure>
+  </div>
+</section>

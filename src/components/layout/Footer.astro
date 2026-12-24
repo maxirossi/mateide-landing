@@ -1,0 +1,32 @@
+---
+import Wordmark from '../ui/Wordmark.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { dictionaries, type Locale } from '../../i18n';
+import { links } from '../../config/links';
+import { site } from '../../config/site';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = dictionaries[locale];
+const items = [
+  { label: 'GitHub', url: links.github, track: 'click_github' },
+  { label: t.footer.documentation, url: links.documentation, track: 'click_documentation' },
+  { label: t.footer.releases, url: links.releases, track: 'click_release' },
+  { label: t.footer.report, url: links.issues, track: undefined },
+  ...links.social.map((s) => ({ ...s, track: undefined })),
+].filter((i) => i.url);
+---
+<footer class="border-t border-line bg-bg2 py-10 text-sm text-muted">
+  <div class="wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div class="text-fg"><Wordmark /></div>
+    {items.length > 0 && (
+      <ul class="flex flex-wrap gap-5">
+        {items.map((i) => <li><a href={i.url} data-track={i.track} rel="noopener noreferrer" class="hover:text-fg">{i.label}</a></li>)}
+      </ul>
+    )}
+    <div class="self-start md:self-auto"><LanguageSwitcher locale={locale} /></div>
+  </div>
+  <div class="wrap mt-8 flex flex-wrap justify-between gap-3">
+    <p>{t.footer.builtBy} <a href={site.matelabsUrl} class="text-fg underline underline-offset-4">MateLabs</a></p>
+    <p>© {new Date().getFullYear()} MateLabs</p>
+  </div>
+</footer>

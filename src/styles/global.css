@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import './tokens.css';
+
+@theme inline {
+  --color-bg: var(--background);
+  --color-bg2: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-hover: var(--surface-hover);
+  --color-line: var(--border);
+  --color-fg: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-cyan: var(--accent-secondary);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--background); color: var(--text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--accent-secondary); outline-offset: 2px; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 1.25rem; }
+  .section { padding-block: 5rem; border-top: 1px solid var(--border); }
+  @media (min-width: 768px) { .section { padding-block: 7rem; } }
+  .h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 650; letter-spacing: -0.025em; line-height: 1.15; }
+  .label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; }
+  .window { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7); }
+  .window img { display: block; width: 100%; height: auto; }
+  .window-bar { display: flex; align-items: center; gap: 0.5rem; height: 32px; padding-inline: 0.75rem; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+  .icon-btn { display: inline-grid; place-items: center; min-width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); transition: background-color 180ms; }
+  .icon-btn:hover { background: var(--surface-hover); }
+}
+
+dialog.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--background); color: var(--text-primary); }
+dialog.lightbox[open] { display: flex; flex-direction: column; }
+dialog.lightbox::backdrop { background: rgb(0 0 0 / 0.85); }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

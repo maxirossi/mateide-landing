@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+import isotype from '../../assets/logos/isotype.png';
+---
+<span class="inline-flex items-center gap-2 text-lg font-bold tracking-tight">
+  <Image src={isotype} alt="" width={28} height={28} densities={[1, 2]} loading="eager" />
+  <span>Mate<span class="text-accent">IDE</span></span>
+</span>
