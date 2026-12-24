@@ -11,13 +11,21 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = dictionaries[locale].hero;
 const released = availableDownloads.length > 0;
+// Typewriter: every character is in the HTML from the start (no layout shift, no script); CSS reveals them in order
+let total = 0;
+const lines = t.title.map((text) => [...text].map((char) => ({ char, i: total++ })));
 ---
 <section class="pt-12 pb-20 md:pt-16">
   <div class="wrap text-center">
     <p class="label inline-block rounded-full border border-line px-3 py-1.5 text-muted">{isOpenSource ? t.eyebrowOpenSource : t.eyebrow}</p>
-    <h1 class="mt-6 text-[clamp(2.1rem,5.6vw,4rem)] font-bold leading-[1.08] tracking-[-0.035em]">
-      <span class="md:inline-block">{t.title[0]}</span> <span class="md:inline-block">{t.title[1]}</span>
-      <span class="block text-accent">{t.title[2]}</span>
+    <h1 class="typewriter mt-6 text-[clamp(2.1rem,5.6vw,4rem)] font-bold leading-[1.08] tracking-[-0.035em]" aria-label={t.title.join(' ')}>
+      {lines.map((chars, line) => (
+        <Fragment>
+          <span aria-hidden="true" class={line === 2 ? 'block text-accent' : 'md:inline-block'}>
+            {chars.map(({ char, i }) => <span class:list={['tw', { 'tw-last': i === total - 1 }]} style={`--i:${i}`}>{char}</span>)}
+          </span>{' '}
+        </Fragment>
+      ))}
     </h1>
     <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">{t.subtitle}</p>
     <div class="mt-7 flex flex-wrap justify-center gap-3">

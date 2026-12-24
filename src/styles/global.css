@@ -39,6 +39,15 @@
   .icon-btn:hover { background: var(--surface-hover); }
 }
 
+/* Hero typewriter. The caret is drawn after the character being typed; after the last one it blinks and leaves. */
+.typewriter { --step: 55ms; }
+.tw { position: relative; opacity: 0; animation: tw-show 1ms linear forwards; animation-delay: calc(var(--i) * var(--step)); }
+.tw::after { content: ''; position: absolute; top: 0.12em; bottom: 0.08em; left: 100%; width: 0.07em; background: var(--accent); opacity: 0; animation: tw-caret var(--step) steps(1, end); animation-delay: calc(var(--i) * var(--step)); }
+.tw-last::after { animation: tw-blink 900ms steps(1, end) 4; animation-delay: calc(var(--i) * var(--step)); }
+@keyframes tw-show { to { opacity: 1; } }
+@keyframes tw-caret { from, to { opacity: 1; } }
+@keyframes tw-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+
 dialog.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--background); color: var(--text-primary); }
 dialog.lightbox[open] { display: flex; flex-direction: column; }
 dialog.lightbox::backdrop { background: rgb(0 0 0 / 0.85); }
@@ -47,4 +56,5 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .tw { opacity: 1; }
 }
