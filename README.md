@@ -41,7 +41,7 @@ All copy is in `src/i18n/en.ts` and `es.ts`, typed by `types.ts`, so a missing k
 
 ## Screenshots
 
-`src/assets/screenshots/en/<id>.webp`; put a file with the same name in `es/` to override it for Spanish. Current captures are 2880×1756, from the real app running on a demo project with an isolated `HOME`. They show the Spanish interface (the app also has English), and the English caption says so (`hero.caption`).
+`src/assets/screenshots/en/<id>.webp` and `es/<id>.webp` (2880×1836): the real app (public `maxirossi/mateide` repository) in each interface language, running on a demo project with an isolated `HOME`. A capture missing in `es/` falls back to `en/`.
 
 Before adding a capture, check that it shows no customer data, private repositories, tokens, emails, internal addresses or personal data.
 
@@ -89,4 +89,3 @@ Redirecting `https://www.mateide.com` needs a third block with a certificate tha
 
 - Release binaries.
 - Final vector logo.
-- English captures with the English interface for `en/`.

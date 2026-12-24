@@ -16,7 +16,7 @@ export const en: Dictionary = {
     subtitle: 'Run your Claude Code agents, follow what they do and keep your project context in one desktop workspace.',
     contributeLead: 'MIT licensed.', contribute: 'Contribute to the project',
     download: 'Download MateIDE', explore: 'Explore MateIDE', github: 'View on GitHub', how: 'How it works',
-    caption: 'Real capture on a demo project, with the interface in Spanish. English is also available.',
+    caption: 'Real capture on a demo project.',
     imageAlt: 'MateIDE with a repository file tree and a TypeScript file open',
   },
   features: {
