@@ -78,9 +78,7 @@ export const en: Dictionary = {
   },
   download: {
     title: 'Start building with MateIDE.',
-    soonTitle: 'Not released yet',
-    soonText: 'There are no binaries to download yet. You can run MateIDE from source today.',
-    downloadFor: 'Download for', releases: 'All releases', repository: 'View the repository',
+    downloadFor: 'Download for', releases: 'All releases',
   },
   footer: { documentation: 'Documentation', releases: 'Releases', report: 'Report an issue', builtBy: 'Built by' },
   consent: { text: 'We use Google Analytics to measure visits. It only loads if you accept.', accept: 'Accept', decline: 'Decline' },

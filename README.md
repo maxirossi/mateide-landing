@@ -1,6 +1,6 @@
 # MateIDE — landing
 
-Static one-page site for https://mateide.com. Astro + Tailwind, English at `/`, Spanish at `/es/`.
+Static one-page site for https://mateide.com. Astro + Tailwind, Spanish (default) at `/`, English at `/en/`.
 
 ## Commands
 
@@ -16,7 +16,7 @@ npm run preview
 
 ## Current state
 
-The public repository (https://github.com/maxirossi/mateide, MIT) is linked, so the site says "open source" and shows the contribution block. There are no releases or binaries yet: no download buttons and no `SoftwareApplication` structured data.
+The public repository (https://github.com/maxirossi/mateide, MIT) is linked, so the site says "open source" and shows the contribution block. There are no releases or binaries yet: the download section is hidden, and there are no download buttons and no `SoftwareApplication` structured data.
 
 ## Configuration (`src/config/`)
 
@@ -29,7 +29,7 @@ The public repository (https://github.com/maxirossi/mateide, MIT) is linked, so 
 
 **GitHub:** set `links.github` (and `issues`, `releases`...). "Open source" wording appears only when `github`, `license` and `licenseName` are all set, after checking the repository's `LICENSE`.
 
-**Downloads:** add URLs in `downloads.ts`. The hero button becomes "Download MateIDE" and the structured data is emitted.
+**Downloads:** add URLs in `downloads.ts`. The download section appears, the hero button becomes "Download MateIDE" and the structured data is emitted.
 
 If the domain changes, also update `astro.config.mjs` and `public/robots.txt`.
 
