@@ -22,8 +22,8 @@ const nav = [
     <div class="ml-auto flex items-center gap-2">
       <LanguageSwitcher locale={locale} />
       {links.github && (
-        <a href={links.github} data-track="click_github" rel="noopener noreferrer" class="icon-btn gap-2 px-3 text-sm">
-          <GithubIcon /><span class="max-sm:sr-only">GitHub</span>
+        <a href={links.github} data-track="click_github" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub" title="GitHub">
+          <GithubIcon />
         </a>
       )}
       <button type="button" class="icon-btn md:hidden" data-menu aria-expanded="false" aria-controls="mobile-menu" aria-label={t.a11y.openMenu} data-open={t.a11y.openMenu} data-close={t.a11y.closeMenu}>
