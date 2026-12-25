@@ -79,6 +79,8 @@ export const en: Dictionary = {
   download: {
     title: 'Start building with MateIDE.',
     downloadFor: 'Download for', releases: 'All releases',
+    note: 'Alpha release 0.1.0. Windows and macOS are experimental. The installers are not signed with a commercial certificate, so your system will warn you on first launch.',
+    appImage: 'AppImage for Linux', checksums: 'SHA-256 checksums', guide: 'Installation guide',
   },
   footer: { documentation: 'Documentation', releases: 'Releases', report: 'Report an issue', builtBy: 'Built by' },
   consent: { text: 'We use Google Analytics to measure visits. It only loads if you accept.', accept: 'Accept', decline: 'Decline' },

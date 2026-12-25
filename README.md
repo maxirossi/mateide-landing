@@ -16,7 +16,7 @@ npm run preview
 
 ## Current state
 
-The public repository (https://github.com/maxirossi/mateide, MIT) is linked, so the site says "open source" and shows the contribution block. There are no releases or binaries yet: the download section is hidden, and there are no download buttons and no `SoftwareApplication` structured data.
+The public repository (https://github.com/maxirossi/mateide, MIT) is linked, so the site says "open source" and shows the contribution block. The download section links the 0.1.0-alpha.1 installers served from `/downloads/`.
 
 ## Configuration (`src/config/`)
 
@@ -52,7 +52,7 @@ Before adding a capture, check that it shows no customer data, private repositor
 
 ## Deploying to mateide.com (Nginx)
 
-Build, then copy `dist/` to the server (for example `/var/www/mateide`).
+Build, then copy `dist/` to the server (`/opt/matelabs/apps/mateide-landing`). The installers live outside it, in `/opt/matelabs/apps/mateide-downloads`, served by `location /downloads/`.
 
 ```nginx
 server {
@@ -87,5 +87,4 @@ Redirecting `https://www.mateide.com` needs a third block with a certificate tha
 
 ## Pending
 
-- Release binaries.
 - Final vector logo.

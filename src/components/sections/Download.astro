@@ -3,9 +3,15 @@ import { Download as DownloadIcon } from '@lucide/astro';
 import Button from '../ui/Button.astro';
 import { dictionaries, type Locale } from '../../i18n';
 import { links } from '../../config/links';
-import { availableDownloads, downloads, platformNames } from '../../config/downloads';
+import { appImageUrl, availableDownloads, checksumsUrl, downloads, platformNames } from '../../config/downloads';
 interface Props { locale: Locale }
 const t = dictionaries[Astro.props.locale].download;
+const doc = Astro.props.locale === 'es' ? 'INSTALLATION.es.md' : 'INSTALLATION.md';
+const extras = [
+  { label: t.appImage, url: appImageUrl },
+  { label: t.checksums, url: checksumsUrl },
+  { label: t.guide, url: `${links.github}/blob/main/docs/${doc}` },
+];
 ---
 {availableDownloads.length > 0 && (
   <section id="download" class="section text-center">
@@ -17,6 +23,10 @@ const t = dictionaries[Astro.props.locale].download;
         ))}
         {links.releases && <Button href={links.releases} variant="secondary" track="click_release" external>{t.releases}</Button>}
       </div>
+      <p class="mx-auto mt-6 max-w-2xl text-sm opacity-70">{t.note}</p>
+      <p class="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+        {extras.map((e) => <a class="underline underline-offset-4" href={e.url}>{e.label}</a>)}
+      </p>
     </div>
   </section>
 )}

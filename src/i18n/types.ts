@@ -21,7 +21,7 @@ export interface Dictionary {
     repository: string; documentation: string; issues: string; releases: string; contributing: string; license: string;
     contribute: { title: string; intro: string; steps: Item[]; fork: string; issue: string; runTitle: string; requirements: string };
   };
-  download: { title: string; downloadFor: string; releases: string };
+  download: { title: string; downloadFor: string; releases: string; note: string; appImage: string; checksums: string; guide: string };
   footer: { documentation: string; releases: string; report: string; builtBy: string };
   consent: { text: string; accept: string; decline: string };
   notFound: { title: string; text: string; back: string };
